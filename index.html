@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0a17">
+  <title>Storiva — Basahin ang gabi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Literata:opsz,wght@7..72,400;7..72,500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-ink: #0c0a17;
+      --color-panel: #16132a;
+      --color-line: #2d2850;
+      --color-glow: #ffb454;
+      --color-iris: #8b6cff;
+      --color-rose: #ff7a90;
+      --color-mist: #aaa4cc;
+      --color-paper: #f6f0e3;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-read: 'Literata', Georgia, serif;
+      --font-sans: 'Manrope', system-ui, sans-serif;
+    }
+    @layer base {
+      body { @apply min-h-screen bg-ink font-sans text-paper antialiased; }
+      button, a { @apply cursor-pointer; }
+      :focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; }
+    }
+    @layer components {
+      .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-extrabold transition duration-200 disabled:opacity-50; }
+      .btn-glow { @apply bg-glow text-ink shadow-lg shadow-glow/25 hover:-translate-y-0.5 hover:shadow-glow/45; }
+      .btn-ghost { @apply border border-line bg-white/5 text-paper hover:border-glow hover:text-glow; }
+      .btn-sm { @apply px-3.5 py-1.5 text-xs; }
+      .field { @apply w-full rounded-2xl border border-line bg-ink/70 px-4 py-3 text-paper transition placeholder:text-mist/60 focus:border-glow focus:outline-hidden focus:ring-4 focus:ring-glow/15; }
+      .label { @apply mb-1.5 block text-sm font-semibold text-mist; }
+      .card { @apply rounded-3xl border border-line bg-panel/80 backdrop-blur; }
+      .heading { @apply font-display text-2xl font-bold sm:text-3xl; }
+
+      /* Aklat */
+      .book { container-type: inline-size; position: relative; aspect-ratio: 2 / 3; border-radius: 4px 14px 14px 4px; overflow: hidden;
+              box-shadow: 0 22px 34px -18px rgb(0 0 0 / .9), inset 0 0 0 1px rgb(255 255 255 / .12);
+              transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; transform-origin: left center; }
+      .book::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+              background: linear-gradient(90deg, rgb(0 0 0 / .45) 0, rgb(255 255 255 / .22) 4%, rgb(0 0 0 / .18) 7%, transparent 12%); }
+      a:hover .book { transform: perspective(900px) rotateY(-16deg) translateY(-8px); box-shadow: 18px 30px 40px -20px rgb(255 180 84 / .45); }
+      .book-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / .42), transparent 42%, transparent 78%, rgb(0 0 0 / .6)); }
+      .book-frame { position: absolute; inset: 4.5% 6% 4.5% 10%; border: 1px solid rgb(255 236 200 / .38); border-radius: 2px; }
+      .book-text { position: absolute; inset: 9% 11% 7% 15%; display: flex; flex-direction: column; align-items: center; text-align: center; color: #fff8ea; text-shadow: 0 1px 8px rgb(0 0 0 / .65); }
+      .book-title { font-family: var(--font-display); font-weight: 700; font-size: 11.5cqw; line-height: 1.1; text-wrap: balance; max-width: 100%; overflow-wrap: break-word; }
+      .book-rule { width: 18%; height: 1px; margin-top: 5cqw; background: #ffd9a0; opacity: .8; }
+      .book-author { margin-top: auto; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 5cqw; font-weight: 600; letter-spacing: .08em; }
+      @container (max-width: 100px) { .book-frame, .book-rule, .book-author { display: none; } }
+      .stars-bg { background-image: radial-gradient(1.5px 1.5px at 20px 30px, #fff8, transparent), radial-gradient(1px 1px at 90px 110px, #fff6, transparent),
+                  radial-gradient(1px 1px at 150px 60px, #ffd9a0aa, transparent); background-size: 190px 170px; }
+      .skeleton { @apply animate-pulse rounded-2xl bg-line/50; }
+      .rise { animation: rise .55s cubic-bezier(.2,.8,.2,1) both; }
+      .float { animation: float 7s ease-in-out infinite; }
+      .rail { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
+
+      /* Reader */
+      .reader[data-theme="papel"] { background: #f6f0e3; color: #231d2e; }
+      .reader[data-theme="sepia"] { background: #e9d8b4; color: #3d2b17; }
+      .reader[data-theme="gabi"]  { background: #131022; color: #d9d4ee; }
+      .reader p:first-child::first-letter { float: left; font-family: var(--font-display); font-size: 3.4em; line-height: .9; font-weight: 700; padding: .06em .12em 0 0; color: #c2570c; }
+      .reader[data-theme="gabi"] p:first-child::first-letter { color: var(--color-glow); }
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+    @keyframes float { 50% { translate: 0 -12px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="stars-bg absolute inset-0 opacity-50"></div>
+    <div class="absolute -right-40 -top-52 size-[36rem] rounded-full bg-glow/15 blur-3xl"></div>
+    <div class="absolute -left-52 top-40 size-[36rem] rounded-full bg-iris/20 blur-3xl"></div>
+  </div>
+  <div id="progress" class="fixed left-0 top-0 z-50 h-1 bg-linear-to-r from-iris via-rose to-glow" style="width:0"></div>
+
+  <header class="sticky top-0 z-40 border-b border-line/60 bg-ink/75 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+      <a href="/" data-link class="flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight">
+        <svg class="size-8" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#ffb454"/><path d="M6 10c4-2 7-1 10 1.500 3-2.500 6-3.500 10-1.500v13c-4-1.500-7-.5-10 1.500-3-2-6-3-10-1.500z" fill="#0c0a17"/><path d="M16 11.5v13" stroke="#ffb454" stroke-width="1.5"/></svg>
+        <span>Stor<span class="text-glow">iva</span></span>
+      </a>
+      <div id="nav" class="flex items-center gap-2"></div>
+    </nav>
+  </header>
+
+  <main id="app" class="mx-auto max-w-6xl px-4 py-8"></main>
+
+  <footer class="mt-16 border-t border-line/60">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-8 text-sm text-mist">
+      <span class="font-display text-lg font-bold text-paper">Storiva</span>
+      <span>Bawat gabi, may bagong kuwento.</span>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" class="pointer-events-none fixed bottom-5 left-1/2 z-50 hidden w-max max-w-[90vw] -translate-x-1/2 rounded-full bg-paper px-5 py-3 text-sm font-extrabold text-ink shadow-2xl"></div>
+
+  <script>
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+    const app = $('#app');
+    let me = null;
+    let renderId = 0;
+    let currentStory = null;
+
+    // Laging i-escape ang galing sa user para iwas XSS.
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const store = {
+      get(key, fallback) { try { return JSON.parse(localStorage.getItem('storiva:' + key)) ?? fallback; } catch { return fallback; } },
+      set(key, value) { try { localStorage.setItem('storiva:' + key, JSON.stringify(value)); } catch {} },
+    };
+
+    async function api(url, method = 'GET', data) {
+      const res = await fetch('/api' + url, {
+        method,
+        headers: data ? { 'Content-Type': 'application/json' } : {},
+        body: data ? JSON.stringify(data) : undefined,
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || 'May nangyaring mali.');
+      return json;
+    }
+
+    let toastTimer;
+    function toast(msg) {
+      const t = $('#toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    function go(url) {
+      history.pushState({}, '', url);
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    const avatar = (name, size = 'size-10') => {
+      const hue = [...String(name)].reduce((n, c) => n + c.charCodeAt(0), 0) % 360;
+      return `<span aria-hidden="true" class="${size} grid shrink-0 place-items-center rounded-full font-extrabold text-ink" style="background:hsl(${hue} 80% 75%)">${esc([...String(name).trim()][0]?.toUpperCase() || '?')}</span>`;
+    };
+
+    function renderNav() {
+      $('#nav').innerHTML = me
+        ? `${avatar(me.name, 'size-9')}
+           <span class="hidden max-w-40 truncate text-sm font-semibold sm:inline">${esc(me.name)}</span>
+           ${me.is_admin ? '<a href="/admin" data-link class="btn btn-ghost btn-sm">Admin</a>' : ''}
+           <button id="logout" class="btn btn-ghost btn-sm">Logout</button>`
+        : `<a href="/login" data-link class="btn btn-ghost btn-sm">Login</a>
+           <a href="/signup" data-link class="btn btn-glow btn-sm">Sign up</a>`;
+      const out = $('#logout');
+      if (out) out.onclick = async () => {
+        try {
+          await api('/logout', 'POST', {});
+          me = null;
+          renderNav();
+          toast('Naka-logout ka na.');
+          go('/');
+        } catch (e) { toast(e.message); }
+      };
+    }
+
+    /* --------------------------- Book covers -------------------------- */
+    // Bawat cover ay iginuguhit sa SVG. Pareho ang labas ng parehong kuwento sa bawat bukas.
+    let artCount = 0;
+
+    function seeded(seed) {
+      let n = seed % 2147483646 + 1;
+      return () => (n = n * 16807 % 2147483647) / 2147483647;
+    }
+    const range = (n) => Array.from({ length: n }, (_, i) => i);
+    const stars = (rnd, n, maxY) => range(n).map(() =>
+      `<circle cx="${(rnd() * 200).toFixed(1)}" cy="${(rnd() * maxY).toFixed(1)}" r="${(rnd() * .8 + .25).toFixed(2)}" fill="#fff" opacity="${(rnd() * .7 + .2).toFixed(2)}"/>`).join('');
+    // Paliku-likong guhit ng bundok o burol
+    const ridge = (rnd, y, height, steps, fill, opacity = 1) => {
+      let d = `M0 300V${y}`;
+      for (let i = 1; i <= steps; i++) {
+        const x = (200 / steps) * i;
+        d += `Q${(x - 100 / steps).toFixed(1)} ${(y - rnd() * height).toFixed(1)} ${x.toFixed(1)} ${(y - rnd() * height * .4).toFixed(1)}`;
+      }
+      return `<path d="${d}V300z" fill="${fill}" opacity="${opacity}"/>`;
+    };
+    const glow = (id, color) => `<radialGradient id="${id}"><stop offset="0" stop-color="${color}" stop-opacity=".85"/><stop offset=".35" stop-color="${color}" stop-opacity=".3"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`;
+
+    // sky = kulay ng langit mula taas pababa, light = pangunahing ilaw
+    const SCENES = {
+      mystery: {
+        palettes: [{ sky: ['#050b1c', '#12355b', '#5d8f99'], light: '#ffe6ac', dark: '#040a14' }, { sky: ['#0c0820', '#33265f', '#8d6f9e'], light: '#ffd9a0', dark: '#090616' }],
+        draw: (p, u, rnd) => `${stars(rnd, 45, 170)}
+          <circle cx="62" cy="150" r="46" fill="url(#${u}g)"/>
+          <path d="M62 150L200 105v66zM62 150L0 128v38z" fill="${p.light}" opacity=".2"/>
+          <path d="M0 222h200v78H0z" fill="${p.dark}" opacity=".72"/>
+          ${range(26).map((i) => `<rect x="${(62 - 3 - rnd() * 12 + (rnd() - .5) * 10).toFixed(1)}" y="${226 + i * 2.8}" width="${(rnd() * 22 + 4).toFixed(1)}" height=".9" rx=".4" fill="${p.light}" opacity="${(.65 - i * .022).toFixed(2)}"/>`).join('')}
+          ${range(30).map(() => `<rect x="${(rnd() * 190).toFixed(1)}" y="${(228 + rnd() * 68).toFixed(1)}" width="${(rnd() * 14 + 4).toFixed(1)}" height=".6" fill="#fff" opacity=".14"/>`).join('')}
+          <path d="M28 232q14-17 34-16t36 16z" fill="${p.dark}"/>
+          <path d="M55 218l3.500-62h7l3.500 62z" fill="${p.dark}"/>
+          <path d="M54 156h16v-2.500H54zM57 144h10v10H57z" fill="${p.dark}"/><path d="M55 144l7-8 7 8z" fill="${p.dark}"/>
+          <rect x="59" y="146" width="6" height="7" fill="${p.light}"/><circle cx="62" cy="150" r="9" fill="url(#${u}g)"/>`,
+      },
+      romance: {
+        palettes: [{ sky: ['#25103a', '#a23b66', '#ffb27a'], light: '#ffe3bd', dark: '#1c0a22' }, { sky: ['#14183f', '#7a3f82', '#ff9d8a'], light: '#ffe0c2', dark: '#120b26' }],
+        draw: (p, u, rnd) => `${stars(rnd, 18, 100)}
+          <circle cx="100" cy="180" r="92" fill="url(#${u}g)"/><circle cx="100" cy="180" r="46" fill="${p.light}"/>
+          ${range(15).map((i) => { const h = 22 + rnd() * 34; return `<rect x="${i * 14 - 4}" y="${(238 - h).toFixed(1)}" width="${(10 + rnd() * 7).toFixed(1)}" height="${(h + 62).toFixed(1)}" fill="${p.dark}" opacity=".5"/>`; }).join('')}
+          ${range(40).map(() => `<rect x="${(rnd() * 196).toFixed(1)}" y="${(222 + rnd() * 24).toFixed(1)}" width="1.600" height="2.200" fill="${p.light}" opacity="${(rnd() * .7 + .2).toFixed(2)}"/>`).join('')}
+          <path d="M0 252h200v48H0z" fill="${p.dark}"/>
+          <g fill="${p.dark}">
+            <circle cx="88" cy="210" r="7"/><path d="M79 253l2-27q1-9 7-9t8 9l3 27z"/>
+            <circle cx="112" cy="214" r="6.500"/><path d="M101 253q4-12 5-24 1-8 6-8t7 8q2 14 7 24z"/>
+            <path d="M0 250h200v3H0z"/>
+          </g>`,
+      },
+      fantasy: {
+        palettes: [{ sky: ['#0b0b33', '#2c3f93', '#8fb7e8'], light: '#fff1c4', dark: '#0b1238' }, { sky: ['#1b0a35', '#5b3394', '#e3a1cf'], light: '#fff0cf', dark: '#1a0b33' }],
+        draw: (p, u, rnd) => `${stars(rnd, 55, 190)}
+          <circle cx="100" cy="168" r="82" fill="url(#${u}g)"/>
+          ${ridge(rnd, 240, 52, 4, p.dark, .38)}${ridge(rnd, 260, 36, 5, p.dark, .66)}${ridge(rnd, 282, 24, 4, p.dark)}
+          <path d="M80 137h40v8q16 8 16 30v34q0 14-14 14H78q-14 0-14-14v-34q0-22 16-30z" fill="#bfe0ff" fill-opacity=".13" stroke="#e8f6ff" stroke-opacity=".75" stroke-width="1.300"/>
+          <rect x="77" y="128" width="46" height="10" rx="3" fill="#d7a863"/>
+          <g fill="#fff"><circle cx="86" cy="190" r="11" opacity=".9"/><circle cx="101" cy="181" r="17"/><circle cx="117" cy="191" r="10" opacity=".9"/><rect x="77" y="189" width="49" height="13" rx="6.500"/></g>
+          <path d="M73 164q-4 8-3 28" stroke="#fff" stroke-opacity=".6" stroke-width="2.500" fill="none" stroke-linecap="round"/>
+          ${range(16).map(() => `<circle cx="${(45 + rnd() * 110).toFixed(1)}" cy="${(112 + rnd() * 125).toFixed(1)}" r="${(rnd() * 1.4 + .5).toFixed(2)}" fill="${p.light}"/>`).join('')}`,
+      },
+      horror: {
+        palettes: [{ sky: ['#0a0509', '#4a0e1c', '#b5432f'], light: '#ffc9a3', dark: '#080307' }, { sky: ['#04100f', '#12403a', '#7ba487'], light: '#e8f5cf', dark: '#030a09' }],
+        draw: (p, u, rnd) => `<circle cx="128" cy="150" r="82" fill="url(#${u}g)"/><circle cx="128" cy="150" r="36" fill="${p.light}"/>
+          ${ridge(rnd, 250, 26, 4, p.dark, .6)}
+          <path d="M0 258q70-34 200-4v46H0z" fill="${p.dark}"/>
+          <path d="M104 246v-42l22-22 22 22v42zM136 193v-18h7v25z" fill="${p.dark}"/>
+          <path d="M118 212h6v9h-6zM132 226h5v8h-5z" fill="${p.light}"/>
+          <path d="M30 262q6-46 2-86M32 214q-16-12-18-34M33 197q17-10 20-33M31 182q-10-14-8-30M18 190l-14-6M45 182l15-4" stroke="${p.dark}" stroke-width="3.500" fill="none" stroke-linecap="round"/>
+          ${range(5).map(() => { const x = 40 + rnd() * 140, y = 108 + rnd() * 40; return `<path d="M${x} ${y}q4-5 7 0 3-5 7 0" stroke="${p.dark}" stroke-width="1.500" fill="none"/>`; }).join('')}`,
+      },
+      adventure: {
+        palettes: [{ sky: ['#10264a', '#d06a45', '#ffd58a'], light: '#fff0c2', dark: '#1d1430' }, { sky: ['#07303c', '#2f8f86', '#f4dca0'], light: '#fffbe0', dark: '#062a2c' }],
+        draw: (p, u, rnd) => `<circle cx="100" cy="176" r="88" fill="url(#${u}g)"/><circle cx="100" cy="176" r="31" fill="${p.light}"/>
+          ${ridge(rnd, 214, 66, 3, p.dark, .28)}${ridge(rnd, 234, 52, 4, p.dark, .5)}${ridge(rnd, 258, 40, 3, p.dark, .75)}${ridge(rnd, 284, 26, 4, p.dark)}
+          ${range(4).map(() => { const x = 30 + rnd() * 130, y = 134 + rnd() * 18; return `<path d="M${x} ${y}q4-4 6 0 2-4 6 0" stroke="${p.dark}" stroke-width="1.200" fill="none"/>`; }).join('')}`,
+      },
+    };
+    const GENRES = Object.keys(SCENES);
+
+    function artwork(s) {
+      const text = String(s.genre || '').toLowerCase();
+      const hash = [...text].reduce((n, c) => n + c.charCodeAt(0), 0);
+      const scene = SCENES[text] || SCENES[GENRES[(hash + (s.id || 0)) % GENRES.length]];
+      const p = scene.palettes[(s.id || 0) % scene.palettes.length];
+      const u = 'art' + (++artCount);
+      return `<svg class="absolute inset-0 size-full" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset=".48" stop-color="${p.sky[1]}"/><stop offset=".84" stop-color="${p.sky[2]}"/></linearGradient>${glow(u + 'g', p.light)}</defs>
+        <rect width="200" height="300" fill="url(#${u}s)"/>${scene.draw(p, u, seeded((s.id || 0) * 7919 + 13))}</svg>`;
+    }
+
+    function book(s) {
+      return `<div class="book">
+        ${artwork(s)}
+        <div class="book-shade"></div>
+        <div class="book-frame"></div>
+        <div class="book-text">
+          <span class="book-title line-clamp-4">${esc(s.title)}</span>
+          <span class="book-rule"></span>
+          <span class="book-author">${esc(s.author)}</span>
+        </div>
+        ${s.cover_url ? `<img src="${esc(s.cover_url)}" alt="Cover ng ${esc(s.title)}" loading="lazy" onerror="this.remove()" class="absolute inset-0 size-full object-cover">` : ''}
+      </div>`;
+    }
+
+    const minutes = (words) => Math.max(1, Math.round((words || 0) / 200));
+    const ratingText = (s) => s.rating_count ? `★ ${s.rating.toFixed(1)} (${s.rating_count})` : '☆ Bago';
+
+    const bookCard = (s, i = 0) => `
+      <a href="/story/${s.id}" data-link class="rise group block" style="animation-delay:${Math.min(i, 8) * 60}ms">
+        ${book(s)}
+        <p class="mt-3 truncate font-display text-lg font-bold group-hover:text-glow">${esc(s.title)}</p>
+        <p class="mt-0.5 flex justify-between gap-2 text-xs font-semibold text-mist"><span class="text-glow">${ratingText(s)}</span><span>${minutes(s.words)} min</span></p>
+      </a>`;
+
+    /* ------------------------------ Home ------------------------------ */
+    async function homePage(id) {
+      const { stories } = await api('/stories');
+      if (id !== renderId) return;
+      if (!stories.length) {
+        app.innerHTML = '<p class="py-24 text-center text-mist">Wala pang kuwento. Bumalik ka mamaya.</p>';
+        return;
+      }
+      const byScore = [...stories].sort((a, b) => (b.rating - a.rating) || (b.rating_count - a.rating_count) || (b.views - a.views));
+      const featured = byScore[0];
+      const reading = store.get('reading', {});
+      const resume = stories
+        .filter((s) => reading[s.id] && reading[s.id].p > 0.05 && reading[s.id].p < 0.97)
+        .sort((a, b) => reading[b.id].t - reading[a.id].t).slice(0, 3);
+      const genres = ['Lahat', ...new Set(stories.map((s) => s.genre))];
+      let genre = 'Lahat';
+      let sort = 'new';
+
+      app.innerHTML = `
+        <section class="rise grid items-center gap-10 py-6 md:grid-cols-[1.2fr_1fr] md:py-14">
+          <div class="min-w-0">
+            <h1 class="font-display text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl">Mga kuwentong <em class="bg-linear-to-r from-glow via-rose to-iris bg-clip-text pr-1 text-transparent">gising</em> habang tulog ang lahat.</h1>
+            <p class="mt-5 max-w-md text-lg text-mist">Magbasa, mag-rate, at makipagkuwentuhan sa kapwa mambabasa.</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="/story/${featured.id}" data-link class="btn btn-glow px-7 py-3.5">Simulang magbasa</a>
+              <button id="browse" class="btn btn-ghost px-7 py-3.5">Tingnan ang aklatan</button>
+            </div>
+          </div>
+          <div class="relative mx-auto flex h-80 w-full max-w-sm items-center justify-center sm:h-96">
+            ${byScore[1] ? `<div class="absolute left-2 top-14 w-32 -rotate-12 opacity-60 sm:w-40">${book(byScore[1])}</div>` : ''}
+            ${byScore[2] ? `<div class="absolute right-2 top-14 w-32 rotate-12 opacity-60 sm:w-40">${book(byScore[2])}</div>` : ''}
+            <a href="/story/${featured.id}" data-link class="float relative w-48 sm:w-56" aria-label="Basahin ang ${esc(featured.title)}">${book(featured)}</a>
+          </div>
+        </section>
+
+        ${resume.length ? `
+        <section class="mt-6">
+          <h2 class="heading">Ituloy ang pagbasa</h2>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${resume.map((s) => `
+            <a href="/story/${s.id}" data-link class="card flex items-center gap-4 p-4 transition hover:border-glow">
+              <div class="w-16 shrink-0">${book(s)}</div>
+              <div class="min-w-0 flex-1">
+                <p class="truncate font-display font-bold">${esc(s.title)}</p>
+                <p class="text-xs text-mist">${Math.round(reading[s.id].p * 100)}% nang nabasa</p>
+                <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-line"><div class="h-full rounded-full bg-glow" style="width:${reading[s.id].p * 100}%"></div></div>
+              </div>
+            </a>`).join('')}</div>
+        </section>` : ''}
+
+        <section id="library" class="mt-14 scroll-mt-24">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <h2 class="heading">Aklatan</h2>
+            <div class="flex w-full gap-2 sm:w-auto">
+              <input id="search" type="search" class="field min-w-0 py-2.5 sm:w-64" placeholder="Title o author" aria-label="Maghanap">
+              <select id="sort" class="field w-auto py-2.5" aria-label="Ayusin ayon sa">
+                <option value="new">Pinakabago</option><option value="top">Pinakamataas</option><option value="read">Pinakabinasa</option>
+              </select>
+            </div>
+          </div>
+          <div id="genres" class="rail mt-5 flex gap-2 overflow-x-auto pb-2"></div>
+          <div id="grid" class="mt-6 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-5"></div>
+        </section>`;
+
+      function draw() {
+        const term = $('#search').value.trim().toLowerCase();
+        const list = (sort === 'top' ? byScore : sort === 'read' ? [...stories].sort((a, b) => b.views - a.views) : stories)
+          .filter((s) => (genre === 'Lahat' || s.genre === genre) && (s.title + ' ' + s.author).toLowerCase().includes(term));
+        $('#genres').innerHTML = genres.map((g) =>
+          `<button data-genre="${esc(g)}" aria-pressed="${g === genre}" class="btn btn-sm ${g === genre ? 'btn-glow' : 'btn-ghost'}">${esc(g)}</button>`).join('');
+        $('#grid').innerHTML = list.map(bookCard).join('') || '<p class="col-span-full py-10 text-center text-mist">Walang nahanap. Subukan ang ibang salita o genre.</p>';
+      }
+      $('#search').oninput = draw;
+      $('#sort').onchange = (e) => { sort = e.target.value; draw(); };
+      $('#genres').onclick = (e) => {
+        const b = e.target.closest('[data-genre]');
+        if (b) { genre = b.dataset.genre; draw(); }
+      };
+      $('#browse').onclick = () => $('#library').scrollIntoView({ behavior: 'smooth' });
+      draw();
+    }
+
+    /* ------------------------------ Story ----------------------------- */
+    async function storyPage(storyId, id) {
+      const data = await api('/stories/' + storyId);
+      if (id !== renderId) return;
+      const { story } = data;
+      let { comments, my_rating } = data;
+      const prefs = { size: 19, theme: 'papel', serif: true, ...store.get('prefs', {}) };
+      const words = story.content.trim().split(/\s+/).length;
+      const paragraphs = story.content.split(/\n\s*\n/).filter((p) => p.trim());
+      const saved = store.get('reading', {})[story.id];
+      document.title = story.title + ' — Storiva';
+
+      app.innerHTML = `
+        <a href="/" data-link class="text-sm font-semibold text-mist hover:text-glow">← Bumalik sa aklatan</a>
+        <section class="rise card mt-4 grid gap-7 p-6 sm:grid-cols-[180px_1fr] sm:p-8">
+          <div class="mx-auto w-40 sm:w-full">${book(story)}</div>
+          <div class="min-w-0 self-center text-center sm:text-left">
+            <span class="rounded-full bg-iris/25 px-3 py-1 text-xs font-extrabold">${esc(story.genre)}${story.published ? '' : ' · Draft'}</span>
+            <h1 class="mt-3 font-display text-4xl font-bold leading-tight break-words sm:text-5xl">${esc(story.title)}</h1>
+            <p class="mt-2 text-mist">ni ${esc(story.author)}</p>
+            <p class="mt-3 text-lg">${esc(story.description)}</p>
+            <div class="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-mist sm:justify-start">
+              <span id="summary" class="text-glow">${ratingText(story)}</span>
+              <span>${minutes(words)} min basahin</span>
+              <span>${story.views + 1} views</span>
+            </div>
+            ${saved && saved.p > 0.05 && saved.p < 0.97 ? `<button id="resume" class="btn btn-glow mt-5">Ituloy sa ${Math.round(saved.p * 100)}%</button>` : ''}
+          </div>
+        </section>
+
+        <div class="mx-auto mt-8 max-w-2xl">
+          <div class="sticky top-16 z-30 mx-auto mb-4 flex w-fit items-center gap-1 rounded-full border border-line bg-panel/95 p-1.5 shadow-xl backdrop-blur">
+            <button id="smaller" class="btn btn-sm hover:bg-white/10" aria-label="Liitan ang letra">A−</button>
+            <button id="bigger" class="btn btn-sm hover:bg-white/10" aria-label="Lakihan ang letra">A+</button>
+            <button id="font" class="btn btn-sm hover:bg-white/10" aria-label="Palitan ang font">Aa</button>
+            <span class="mx-1 h-5 w-px bg-line"></span>
+            ${[['papel', '#f6f0e3'], ['sepia', '#e0c99a'], ['gabi', '#131022']].map(([t, c]) =>
+              `<button data-theme-btn="${t}" aria-label="Tema: ${t}" class="size-7 rounded-full border-2 border-line aria-pressed:border-glow" style="background:${c}"></button>`).join('')}
+          </div>
+
+          <article id="content" class="reader rounded-3xl px-6 py-10 leading-loose break-words shadow-2xl sm:px-14 sm:py-14">
+            ${paragraphs.map((p) => `<p class="mb-[1.2em] whitespace-pre-wrap">${esc(p.trim())}</p>`).join('')}
+            <p class="mt-8 text-center tracking-[.6em] opacity-50">✦✦✦</p>
+          </article>
+
+          <section class="card mt-10 p-7 text-center">
+            <h2 class="heading">Nagustuhan mo ba?</h2>
+            <p id="ratehint" class="mt-1 text-sm text-mist"></p>
+            <div id="stars" class="mt-3 flex justify-center gap-1"></div>
+          </section>
+
+          <section class="mt-10">
+            <h2 id="ctitle" class="heading"></h2>
+            ${me
+              ? `<form id="cform" class="card mt-4 flex gap-3 p-4">
+                   ${avatar(me.name)}
+                   <div class="min-w-0 flex-1">
+                     <textarea name="body" rows="3" maxlength="1000" required class="field" placeholder="Anong masasabi mo?" aria-label="Comment"></textarea>
+                     <div class="mt-2 flex items-center justify-between gap-2">
+                       <span id="count" class="text-xs text-mist">0 / 1000</span>
+                       <button class="btn btn-glow btn-sm">I-post</button>
+                     </div>
+                   </div>
+                 </form>`
+              : '<p class="card mt-4 p-5 text-center text-mist"><a href="/login" data-link class="font-extrabold text-glow underline">Mag-login</a> para mag-comment at mag-rate.</p>'}
+            <ul id="comments" class="mt-5 space-y-3"></ul>
+          </section>
+        </div>`;
+
+      currentStory = story.id;
+
+      function applyPrefs() {
+        const article = $('#content');
+        article.dataset.theme = prefs.theme;
+        article.style.fontSize = prefs.size + 'px';
+        article.style.fontFamily = prefs.serif ? 'var(--font-read)' : 'var(--font-sans)';
+        $$('[data-theme-btn]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.themeBtn === prefs.theme));
+        store.set('prefs', prefs);
+      }
+      $('#smaller').onclick = () => { prefs.size = Math.max(15, prefs.size - 2); applyPrefs(); };
+      $('#bigger').onclick = () => { prefs.size = Math.min(29, prefs.size + 2); applyPrefs(); };
+      $('#font').onclick = () => { prefs.serif = !prefs.serif; applyPrefs(); };
+      $$('[data-theme-btn]').forEach((b) => b.onclick = () => { prefs.theme = b.dataset.themeBtn; applyPrefs(); });
+      applyPrefs();
+
+      const resume = $('#resume');
+      if (resume) resume.onclick = () => {
+        const a = $('#content');
+        window.scrollTo({ top: a.getBoundingClientRect().top + scrollY + a.offsetHeight * saved.p - innerHeight, behavior: 'smooth' });
+      };
+
+      function drawStars(preview = my_rating) {
+        $('#stars').innerHTML = [1, 2, 3, 4, 5].map((n) =>
+          `<button data-star="${n}" aria-label="${n} star" aria-pressed="${n === my_rating}" class="px-1 text-5xl leading-none transition hover:scale-125 ${n <= preview ? 'text-glow drop-shadow-[0_0_10px_rgba(255,180,84,.7)]' : 'text-line'}">★</button>`).join('');
+        $('#ratehint').textContent = my_rating ? `Ang rating mo: ${my_rating}/5` : 'Pindutin ang bituin para mag-rate.';
+      }
+      function paint(n) {
+        $$('#stars button').forEach((b) => {
+          const on = Number(b.dataset.star) <= n;
+          b.classList.toggle('text-glow', on);
+          b.classList.toggle('text-line', !on);
+        });
+      }
+      function drawComments() {
+        $('#ctitle').textContent = `Mga comment (${comments.length})`;
+        $('#comments').innerHTML = comments.map((c) => `
+          <li class="card flex gap-3 p-4">
+            ${avatar(c.name)}
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-3 text-sm">
+                <span class="min-w-0"><b>${esc(c.name)}</b> <span class="text-xs text-mist">· ${new Date(c.created_at).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })}</span></span>
+                ${me && (me.is_admin || me.id === c.user_id) ? `<button data-del="${c.id}" class="text-xs font-extrabold text-mist hover:text-rose">Burahin</button>` : ''}
+              </div>
+              <p class="mt-1.5 whitespace-pre-wrap break-words">${esc(c.body)}</p>
+            </div>
+          </li>`).join('') || '<li class="py-6 text-center text-mist">Wala pang comment. Ikaw ang mauna.</li>';
+      }
+      drawStars();
+      drawComments();
+
+      $('#stars').onmouseover = (e) => { const b = e.target.closest('[data-star]'); if (b) paint(Number(b.dataset.star)); };
+      $('#stars').onmouseleave = () => paint(my_rating);
+      $('#stars').onclick = async (e) => {
+        const b = e.target.closest('[data-star]');
+        if (!b) return;
+        if (!me) return go('/login');
+        try {
+          const r = await api(`/stories/${story.id}/rate`, 'POST', { stars: Number(b.dataset.star) });
+          my_rating = r.my_rating;
+          Object.assign(story, { rating: r.rating, rating_count: r.rating_count });
+          $('#summary').textContent = ratingText(story);
+          drawStars();
+          toast('Salamat sa rating!');
+        } catch (err) { toast(err.message); }
+      };
+
+      const form = $('#cform');
+      if (form) {
+        form.elements.body.oninput = (e) => $('#count').textContent = `${e.target.value.length} / 1000`;
+        form.onsubmit = async (e) => {
+          e.preventDefault();
+          const button = $('button', form);
+          button.disabled = true;
+          try {
+            const r = await api(`/stories/${story.id}/comments`, 'POST', { body: form.elements.body.value });
+            comments.unshift(r.comment);
+            form.reset();
+            $('#count').textContent = '0 / 1000';
+            drawComments();
+          } catch (err) { toast(err.message); }
+          button.disabled = false;
+        };
+      }
+
+      $('#comments').onclick = async (e) => {
+        const b = e.target.closest('[data-del]');
+        if (!b || !confirm('Burahin ang comment na ito?')) return;
+        try {
+          await api('/comments/' + b.dataset.del, 'DELETE');
+          comments = comments.filter((c) => c.id !== Number(b.dataset.del));
+          drawComments();
+        } catch (err) { toast(err.message); }
+      };
+    }
+
+    /* ------------------------- Login / Sign up ------------------------ */
+    function authPage(mode, next = '/') {
+      const signup = mode === 'signup';
+      app.innerHTML = `
+        <div class="rise card mx-auto grid max-w-4xl overflow-hidden md:grid-cols-2">
+          <div class="relative hidden flex-col justify-between overflow-hidden bg-linear-to-br from-iris/60 via-panel to-ink p-10 md:flex">
+            <div class="stars-bg absolute inset-0"></div>
+            <p class="relative font-display text-4xl font-bold leading-tight">May kuwentong naghihintay sa iyo.</p>
+            <div class="float relative mx-auto my-8 w-44 -rotate-6">${book({ id: 1, title: 'Ang Susunod na Kabanata', author: 'Storiva', genre: 'Mystery' })}</div>
+          </div>
+          <form id="auth" class="space-y-4 p-7 sm:p-10">
+            <h1 class="heading">${signup ? 'Gumawa ng account' : 'Welcome back'}</h1>
+            ${signup ? '<label class="block"><span class="label">Pangalan</span><input name="name" maxlength="40" required autocomplete="name" class="field"></label>' : ''}
+            <label class="block"><span class="label">Email</span><input name="email" type="email" required autocomplete="email" class="field"></label>
+            <label class="block"><span class="label">Password</span><input name="password" type="password" required ${signup ? 'minlength="8" autocomplete="new-password" placeholder="8 characters pataas"' : 'autocomplete="current-password"'} class="field"></label>
+            <label class="flex items-center gap-2 text-sm text-mist"><input id="show" type="checkbox" class="size-4 accent-glow"> Ipakita ang password</label>
+            <p id="error" role="alert" class="text-sm font-semibold text-rose"></p>
+            <button class="btn btn-glow w-full py-3.5">${signup ? 'Sign up' : 'Login'}</button>
+            <p class="text-center text-sm text-mist">${signup
+              ? 'May account na? <a href="/login" data-link class="font-extrabold text-glow underline">Login</a>'
+              : 'Wala pang account? <a href="/signup" data-link class="font-extrabold text-glow underline">Sign up</a>'}</p>
+          </form>
+        </div>`;
+      const form = $('#auth');
+      $('#show').onchange = (e) => form.elements.password.type = e.target.checked ? 'text' : 'password';
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const button = $('button', form);
+        button.disabled = true;
+        $('#error').textContent = '';
+        const { name, email, password } = Object.fromEntries(new FormData(form));
+        try {
+          me = (await api('/' + mode, 'POST', { name, email, password })).user;
+          renderNav();
+          toast(`Welcome, ${me.name}!`);
+          next === location.pathname ? render() : go(next);
+        } catch (err) {
+          $('#error').textContent = err.message;
+          button.disabled = false;
+        }
+      };
+    }
+
+    /* ------------------------------ Admin ----------------------------- */
+    async function adminPage(id) {
+      if (!me) return authPage('login', '/admin');
+      if (!me.is_admin) {
+        app.innerHTML = '<p class="py-24 text-center text-mist">Para sa admin lang ang page na ito.</p>';
+        return;
+      }
+      const { stories } = await api('/admin/stories');
+      if (id !== renderId) return;
+      let editing = null;
+      const total = (key) => stories.reduce((n, s) => n + s[key], 0);
+      const stats = [['Kuwento', stories.length], ['Views', total('views')], ['Ratings', total('rating_count')], ['Comments', total('comment_count')]];
+
+      app.innerHTML = `
+        <h1 class="font-display text-4xl font-bold">Admin dashboard</h1>
+        <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">${stats.map(([label, n]) => `
+          <div class="card p-5"><p class="font-display text-4xl font-bold text-glow">${n}</p><p class="text-sm font-semibold text-mist">${label}</p></div>`).join('')}
+        </div>
+        <div class="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_1.3fr]">
+          <section class="min-w-0">
+            <input id="find" type="search" class="field" placeholder="Hanapin ang kuwento" aria-label="Hanapin ang kuwento">
+            <ul class="mt-4 space-y-3">${stories.map((s) => `
+              <li data-row="${esc(s.title.toLowerCase())}" class="card flex gap-4 p-4">
+                <div class="w-14 shrink-0 self-start">${book(s)}</div>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate font-display text-lg font-bold">${esc(s.title)}</p>
+                  <p class="text-xs text-mist"><span class="font-extrabold ${s.published ? 'text-emerald-300' : 'text-glow'}">${s.published ? 'Published' : 'Draft'}</span> · ${esc(s.genre)} · ${s.views} views · ${ratingText(s)}</p>
+                  <div class="mt-3 flex flex-wrap gap-2">
+                    <button data-edit="${s.id}" class="btn btn-ghost btn-sm">I-edit</button>
+                    <a href="/story/${s.id}" data-link class="btn btn-ghost btn-sm">Tingnan</a>
+                    <button data-remove="${s.id}" class="btn btn-ghost btn-sm hover:border-rose hover:text-rose">Burahin</button>
+                  </div>
+                </div>
+              </li>`).join('') || '<li class="text-mist">Wala pang kuwento.</li>'}</ul>
+          </section>
+
+          <form id="editor" class="card scroll-mt-24 space-y-4 p-6">
+            <div class="flex items-start justify-between gap-4">
+              <h2 id="etitle" class="heading">Bagong kuwento</h2>
+              <div id="preview" class="w-24 shrink-0" aria-hidden="true"></div>
+            </div>
+            <label class="block"><span class="label">Title</span><input name="title" maxlength="150" required class="field"></label>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <label class="block"><span class="label">Author</span><input name="author" maxlength="80" required class="field"></label>
+              <label class="block"><span class="label">Genre</span><input name="genre" maxlength="40" required list="genrelist" class="field"></label>
+              <datalist id="genrelist"><option>Mystery</option><option>Romance</option><option>Fantasy</option><option>Horror</option><option>Adventure</option></datalist>
+            </div>
+            <label class="block"><span class="label">Maikling description</span><input name="description" maxlength="400" class="field"></label>
+            <label class="block"><span class="label">Cover image URL (optional)</span><input name="cover_url" type="url" placeholder="https://..." class="field"></label>
+            <label class="block"><span class="label">Kuwento (isang blankong linya sa pagitan ng talata)</span><textarea name="content" rows="14" required class="field font-read leading-relaxed"></textarea></label>
+            <p id="wordcount" class="text-xs text-mist"></p>
+            <label class="flex items-center gap-2 text-sm"><input name="published" type="checkbox" checked class="size-4 accent-glow"> I-publish (makikita ng lahat)</label>
+            <div class="flex flex-wrap gap-2">
+              <button id="save" class="btn btn-glow">I-save</button>
+              <button id="clear" type="button" class="btn btn-ghost">Bago / I-clear</button>
+            </div>
+          </form>
+        </div>`;
+
+      const form = $('#editor');
+      const fields = ['title', 'author', 'genre', 'description', 'cover_url', 'content'];
+      const el = (name) => form.elements[name];
+
+      function preview() {
+        $('#preview').innerHTML = book({ id: editing || 0, title: el('title').value || 'Title', author: el('author').value || 'Author', genre: el('genre').value, cover_url: el('cover_url').value.startsWith('https://') ? el('cover_url').value : '' });
+        const n = el('content').value.trim().split(/\s+/).filter(Boolean).length;
+        $('#wordcount').textContent = `${n} salita · ${n ? minutes(n) : 0} min basahin`;
+      }
+      form.oninput = preview;
+      preview();
+
+      $('#find').oninput = (e) => {
+        const term = e.target.value.trim().toLowerCase();
+        $$('[data-row]').forEach((li) => li.classList.toggle('hidden', !li.dataset.row.includes(term)));
+      };
+      $('#clear').onclick = () => {
+        editing = null;
+        form.reset();
+        $('#etitle').textContent = 'Bagong kuwento';
+        preview();
+      };
+      $$('[data-edit]').forEach((b) => b.onclick = async () => {
+        try {
+          const { story } = await api('/admin/stories/' + b.dataset.edit);
+          editing = story.id;
+          fields.forEach((f) => el(f).value = story[f]);
+          el('published').checked = story.published;
+          $('#etitle').textContent = 'I-edit ang kuwento';
+          preview();
+          form.scrollIntoView({ behavior: 'smooth' });
+        } catch (err) { toast(err.message); }
+      });
+      $$('[data-remove]').forEach((b) => b.onclick = async () => {
+        if (!confirm('Burahin ang kuwento pati ratings at comments nito?')) return;
+        try {
+          await api('/admin/stories/' + b.dataset.remove, 'DELETE');
+          toast('Nabura na.');
+          render();
+        } catch (err) { toast(err.message); }
+      });
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(fields.map((f) => [f, el(f).value]));
+        data.published = el('published').checked;
+        $('#save').disabled = true;
+        try {
+          await api('/admin/stories' + (editing ? '/' + editing : ''), editing ? 'PUT' : 'POST', data);
+          toast('Na-save!');
+          render();
+        } catch (err) {
+          toast(err.message);
+          $('#save').disabled = false;
+        }
+      };
+    }
+
+    /* ------------------------------ Router ---------------------------- */
+    const skeleton = `<div aria-label="Naglo-load" class="py-8"><div class="skeleton h-12 w-3/4 max-w-lg"></div><div class="skeleton mt-4 h-5 w-1/2 max-w-sm"></div>
+      <div class="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">${'<div class="skeleton aspect-[2/3]"></div>'.repeat(5)}</div></div>`;
+
+    async function render() {
+      const id = ++renderId;
+      const url = location.pathname.replace(/\/+$/, '') || '/';
+      const story = url.match(/^\/story\/(\d+)$/);
+      document.title = 'Storiva — Basahin ang gabi';
+      currentStory = null;
+      app.innerHTML = skeleton;
+      updateProgress();
+      const notFound = (msg) => `<div class="py-24 text-center"><p class="font-display text-3xl font-bold">${esc(msg)}</p><a href="/" data-link class="btn btn-glow mt-6">Bumalik sa home</a></div>`;
+      try {
+        if (url === '/') await homePage(id);
+        else if (story) await storyPage(story[1], id);
+        else if (url === '/login') authPage('login');
+        else if (url === '/signup') authPage('signup');
+        else if (url === '/admin') await adminPage(id);
+        else app.innerHTML = notFound('Walang ganyang page.');
+      } catch (err) {
+        if (id === renderId) app.innerHTML = notFound(err.message);
+      }
+    }
+
+    function updateProgress() {
+      const article = $('#content.reader');
+      let pct = 0;
+      if (article && currentStory) {
+        const box = article.getBoundingClientRect();
+        pct = Math.min(1, Math.max(0, (innerHeight - box.top) / box.height));
+      }
+      $('#progress').style.width = pct * 100 + '%';
+      return pct;
+    }
+    let saveTimer;
+    addEventListener('scroll', () => {
+      updateProgress();
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        const p = updateProgress();
+        if (!currentStory || scrollY < 100) return;
+        const reading = store.get('reading', {});
+        reading[currentStory] = { p, t: Date.now() };
+        store.set('reading', reading);
+      }, 250);
+    }, { passive: true });
+
+    addEventListener('popstate', render);
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-link]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      go(a.getAttribute('href'));
+    });
+
+    (async () => {
+      try { me = (await api('/me')).user; } catch {}
+      renderNav();
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "storiva",
+  "version": "2.0.0",
+  "description": "Storiva - story reading website with ratings, comments and admin",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
