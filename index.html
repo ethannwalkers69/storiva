@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0c0e">
+<meta name="description" content="Storiva — tahanan ng mahahaba at orihinal na kuwentong Tagalog.">
+<title>Storiva — Tagalog Story Library</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--bg:#0b0c0e;--surface:#121416;--text:#f2efed;--muted:#a19b9a;--line:#2b2d30;--red:#c7424d;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 var(--sans)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #e56b75;outline-offset:3px}.hidden{display:none!important}.site-header{height:78px;padding:0 clamp(20px,6vw,90px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff10;position:relative;z-index:5;background:#0b0c0eeF}.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:700;letter-spacing:-1px;color:inherit;text-decoration:none}.brand-mark{display:grid;place-items:center;width:34px;height:34px;background:var(--red);border-radius:8px;font:italic 23px var(--serif)}.brand-dot{color:var(--red)}.main-nav{display:flex;gap:30px}.nav-link{background:none;border:0;color:#aaa;padding:10px 0;font-size:13px}.nav-link.active{color:#fff;box-shadow:inset 0 -2px var(--red)}.tiny-count{font-size:10px;background:#292a2d;border-radius:10px;padding:2px 6px}.mobile-menu{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:7px;padding:6px 10px}.hero{max-width:1400px;margin:auto;padding:70px clamp(22px,8vw,115px);display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}.eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;color:#d56a72}.pulse-dot,.status-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:7px}.hero h1,.page-intro h1{font:500 clamp(40px,5.5vw,70px)/1.12 var(--serif);letter-spacing:-2px;margin:23px 0}.hero h1 em,.section-heading h2 em,.page-intro h1 em{color:#d15b65;font-weight:500}.hero-lede{max-width:500px;color:#a7a1a0;line-height:1.9;font-size:14px;margin-bottom:28px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid transparent;border-radius:7px;padding:12px 16px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:10px;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--red);color:white}.btn-primary:hover{background:#d64b57}.btn-ghost{background:transparent;color:#e4dfdd;border-color:#393a3d}.btn-ghost:hover{border-color:#a84750}.hero-meta{margin-top:30px;color:#777;font-size:9px;letter-spacing:1px}.hero-art{position:relative;justify-self:center;width:min(100%,340px);aspect-ratio:3/4}.hero-art:before{content:'';position:absolute;inset:18px -18px -18px 18px;border:1px solid #8b343b;z-index:-1}.hero-art img{width:100%;height:100%;object-fit:cover;box-shadow:0 25px 80px #000b}.art-label{position:absolute;bottom:0;left:0;right:0;padding:60px 23px 20px;background:linear-gradient(transparent,#070708f2)}.label-kicker{display:block;color:#d86c75;font-size:9px;letter-spacing:2px}.art-label strong{display:block;font:500 32px var(--serif)}.art-label>span:not(.label-kicker){font-size:12px;color:#c1b8b7}.art-bottom{font-size:9px;letter-spacing:1px;margin-top:15px;color:#c8c0bf}.section-block{padding:50px clamp(22px,8vw,115px) 65px;border-top:1px solid #ffffff0b}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:25px}.eyebrow.muted{color:#827a7a}.section-heading h2{font:500 clamp(25px,3vw,37px)/1.25 var(--serif);margin:7px 0}.text-link{background:none;border:0;color:#d7cecc;font-size:12px}.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.story-card{background:var(--surface);border:1px solid #ffffff0b;border-radius:9px;overflow:hidden;transition:.25s}.story-card:hover{transform:translateY(-4px);border-color:#6b3338}.card-cover-wrap{height:250px;position:relative;background:#181012}.card-cover{width:100%;height:100%;object-fit:cover}.card-cover-wrap:after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#121416)}.card-status{position:absolute;top:13px;left:13px;z-index:1;font-size:9px;letter-spacing:1px;padding:4px 7px;background:#0b0c0ddd;border:1px solid #ffffff20;border-radius:4px}.bookmark-btn{position:absolute;right:12px;top:12px;z-index:2;width:33px;height:33px;border:1px solid #ffffff30;border-radius:50%;background:#0b0c0dcc;color:white;font-size:18px}.bookmark-btn.saved{color:#f06a75}.card-content{padding:16px 18px 19px}.card-genres{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}.genre-tag{font-size:9px;color:#d46a73;background:#7e29321e;border:1px solid #8f323c44;border-radius:3px;padding:3px 6px}.card-title{font:500 21px/1.25 var(--serif);margin:0 0 8px}.card-synopsis{font-size:12px;color:#9e9998;line-height:1.75;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.card-foot{border-top:1px solid #ffffff0c;padding-top:12px;display:flex;justify-content:space-between;color:#777;font-size:10px}.card-open{border:0;background:none;color:#e2dada;font-size:11px;font-weight:700}.quote-strip{margin:10px clamp(22px,8vw,115px) 75px;background:#131315;border:1px solid #ffffff0b;padding:27px;display:flex;align-items:center;gap:17px}.quote-mark{font:60px var(--serif);color:var(--red)}.quote-strip p{font:italic 20px var(--serif);margin:0}.quote-source{margin-left:auto;white-space:nowrap;font-size:9px;letter-spacing:1px;color:#7c7474}.page-intro{padding:55px clamp(22px,8vw,115px) 25px}.page-intro h1{font-size:clamp(40px,5vw,60px);margin:10px 0}.page-intro p{color:#a29b9a}.library-tools{max-width:1200px;margin:15px auto;display:flex;gap:10px;padding:0 20px}.search-box{flex:1;display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:#111214}.search-box span{font-size:22px;color:#aaa}.search-box input{width:100%;background:transparent;border:0;color:white;padding:12px 0;outline:0;font-size:12px}.library-tools select,.reader-tools select{background:#141517;color:#cfc9c8;border:1px solid var(--line);border-radius:7px;padding:0 10px;font-size:11px;max-width:180px}.results-line{max-width:1200px;margin:0 auto 20px;padding:0 20px;display:flex;justify-content:space-between;color:#777;font-size:10px;letter-spacing:.8px}.view#library-view .story-grid,.view#bookmarks-view .story-grid{max-width:1200px;margin:0 auto;padding:0 20px 65px}.empty-state{text-align:center;padding:60px 20px;color:#aaa}.empty-state>span{font-size:35px;color:#c44a55}.empty-state h3{font:500 25px var(--serif);color:#f0e8e6}.empty-state p{font-size:12px;color:#8d8686;margin-bottom:20px}.back-link{background:none;border:0;color:#aaa;font-size:12px;padding:15px 0}#details-view{max-width:1200px;margin:auto;padding:15px clamp(22px,6vw,70px) 80px}.details-hero{display:grid;grid-template-columns:270px 1fr;gap:42px;padding:30px 0 45px;border-bottom:1px solid var(--line)}.details-cover{width:100%;border-radius:8px}.details-copy{align-self:center}.details-copy h1{font:500 clamp(33px,4vw,52px)/1.1 var(--serif);margin:12px 0}.details-subtitle{color:#d06a73;font-size:12px}.details-copy .synopsis{color:#aaa3a2;line-height:1.9;font-size:14px}.detail-actions{display:flex;gap:10px;margin:20px 0}.details-meta{display:flex;gap:20px;flex-wrap:wrap;color:#8c8585;font-size:10px}.details-section{padding:30px 0;border-bottom:1px solid var(--line)}.details-section h2{font:500 27px var(--serif)}.character-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.character{padding:15px;background:#121416;border:1px solid #ffffff0b;border-radius:7px}.character strong{display:block;font:500 17px var(--serif)}.character small{color:#d16a73;font-size:9px;text-transform:uppercase;letter-spacing:1px}.character p{font-size:12px;color:#9d9696}.chapter-row{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:14px 0;border-bottom:1px solid #ffffff0b}.chapter-row small{color:#c7646d;letter-spacing:1px;font-size:9px}.chapter-row strong{display:block;font:500 18px var(--serif)}.reader-top{max-width:1400px;margin:auto;padding:12px clamp(20px,5vw,70px);display:flex;justify-content:space-between;align-items:center}.reader-tools{display:flex;gap:7px}.reader-tools button{background:#151618;border:1px solid var(--line);border-radius:5px;color:#eee;padding:7px 10px}.reading-progress{height:2px;background:#252629}.reading-progress span{height:100%;display:block;background:var(--red);transition:width .2s}.reader-layout{display:grid;grid-template-columns:210px minmax(0,760px);justify-content:center;gap:45px;padding:30px 24px 90px}.chapter-sidebar{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}.chapter-sidebar h3{font:500 21px var(--serif)}.chapter-list{display:grid;gap:4px}.chapter-link{border:0;background:none;text-align:left;color:#898283;border-left:2px solid #333;padding:9px 11px;font-size:11px}.chapter-link span{display:block;font-size:9px;color:#6f6868;letter-spacing:.8px}.chapter-link.active{border-left-color:var(--red);color:#fff;background:#ffffff06}.reader-paper{--paper-bg:#101113;--paper-text:#ded8d5;background:var(--paper-bg);border:1px solid #ffffff0a;border-radius:8px;padding:clamp(24px,5vw,60px);color:var(--paper-text)}.reader-paper.theme-sepia{--paper-bg:#e9ddc5;--paper-text:#3f3026;background:var(--paper-bg)}.reader-paper.theme-light{--paper-bg:#f4f1ec;--paper-text:#292727;background:var(--paper-bg)}.chapter-kicker{font-size:9px;letter-spacing:2px;color:#d16a73}.reader-paper h1{font:500 clamp(30px,4vw,44px)/1.2 var(--serif);margin:12px 0 28px;color:var(--paper-text)}.chapter-body{font:18px/1.95 var(--serif);color:var(--paper-text)}.chapter-body{min-height:0;height:auto}.chapter-body p{margin:0 0 16px;white-space:pre-wrap}.chapter-navigation{border-top:1px solid #8883;margin-top:24px;padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}.chapter-navigation span{font-size:10px}.chapter-navigation button:disabled{opacity:.35;cursor:not-allowed}.site-footer{border-top:1px solid #ffffff0b;padding:28px clamp(22px,6vw,90px);display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:20px}.footer-brand{font-size:19px}.footer-brand .brand-mark{width:29px;height:29px;font-size:20px}.site-footer p{text-align:center;font-size:11px;color:#777}.footer-note{text-align:right;color:#686263;font-size:8px;letter-spacing:1px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e8e0dd;color:#181719;border-radius:7px;padding:11px 17px;font-size:12px;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.hero{gap:30px}.hero-art{width:min(100%,300px)}.story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reader-layout{grid-template-columns:170px minmax(0,700px);gap:22px}.details-hero{grid-template-columns:220px 1fr}}@media(max-width:650px){.site-header{height:66px;padding:0 18px}.mobile-menu{display:block}.main-nav{display:none;position:absolute;top:65px;left:0;right:0;padding:14px 20px;background:#111214;border-bottom:1px solid var(--line);gap:22px}.main-nav.open{display:flex}.hero{grid-template-columns:1fr;padding:42px 22px;gap:40px}.hero h1{font-size:45px}.hero-art{width:min(78%,300px)}.hero-meta{font-size:8px}.section-block{padding:38px 22px 48px}.section-heading h2{font-size:26px}.story-grid{grid-template-columns:1fr}.card-cover-wrap{height:285px}.quote-strip{margin:0 22px 50px;padding:20px;flex-wrap:wrap}.quote-strip p{font-size:17px}.quote-source{margin-left:0}.page-intro{padding:40px 22px 20px}.page-intro h1{font-size:43px}.library-tools{padding:0 22px;display:grid;grid-template-columns:1fr 1fr}.search-box{grid-column:1/-1}.library-tools select{max-width:none;width:100%;padding:11px 6px}.results-line{padding:0 22px}.results-line span:last-child{display:none}.view#library-view .story-grid,.view#bookmarks-view .story-grid{padding:0 22px 50px}.details-hero{grid-template-columns:115px 1fr;gap:16px}.details-copy h1{font-size:28px}.details-copy .synopsis{font-size:12px;line-height:1.7}.details-meta{gap:8px;font-size:9px}.detail-actions{flex-wrap:wrap}.detail-actions .btn{padding:9px;font-size:10px}.character-grid{grid-template-columns:1fr}.reader-top{padding:10px 16px;align-items:flex-start}.reader-tools{gap:4px}.reader-tools button{padding:7px}.reader-tools select{max-width:82px}.reader-layout{display:flex;flex-direction:column;padding:14px 10px 50px;gap:15px}.chapter-sidebar{position:static;max-height:none;padding:8px}.chapter-list{display:flex;overflow-x:auto}.chapter-link{min-width:135px;border-left:0;border-bottom:2px solid #333}.chapter-link.active{border-bottom-color:var(--red)}.reader-paper{padding:24px 20px}.chapter-body{font-size:17px}.chapter-navigation{flex-wrap:wrap}.chapter-navigation span{order:-1;width:100%;text-align:center}.site-footer{grid-template-columns:1fr;text-align:center;gap:8px}.footer-brand{justify-content:center}.footer-note{text-align:center}}
+</style>
+<style>
+/* Dagdag para sa login, rating, comments at admin (parehong kulay at font) */
+a.btn,a.nav-link,a.back-link,a.text-link,a.card-open{text-decoration:none;display:inline-flex;align-items:center}
+a.nav-link{gap:6px}
+a.btn-ghost,a.text-link,a.card-open{color:#e4dfdd}
+.header-right{display:flex;align-items:center;gap:8px}
+.header-right .btn{padding:8px 12px}
+.user-name{font-size:12px;color:var(--muted);max-width:140px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.card-cover-wrap a{display:block;height:100%}
+.card-title a{color:inherit;text-decoration:none}
+.hero h1,.card-title,.details-copy h1,.chapter-row strong,.reader-paper h1{overflow-wrap:anywhere}
+.hero>*,.details-copy,.reader-paper,.chapter-sidebar{min-width:0}
+.panel{background:var(--surface);border:1px solid #ffffff10;border-radius:9px;padding:24px}
+.auth{max-width:400px;margin:55px auto 90px;display:grid;gap:14px}
+.auth h1,.panel h2{font:500 28px var(--serif);margin:0}
+.field{display:grid;gap:5px;font-size:11px;color:var(--muted)}
+.input,textarea.input,select.input{width:100%;background:#0e0f11;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:11px 12px;font:13px var(--sans)}
+textarea.input{resize:vertical;line-height:1.7}
+.input:focus,textarea:focus{outline:2px solid #e56b75;outline-offset:1px}
+.error{color:#f06a75;font-size:12px;margin:0;min-height:1em}
+.auth p.alt{font-size:12px;color:var(--muted);text-align:center;margin:0}
+.auth p.alt a{color:#d56a72}
+.stars button{background:none;border:0;font-size:34px;line-height:1;color:#3a3b3f;padding:0 3px}
+.stars button.on{color:var(--red)}
+.comment{padding:14px 0;border-bottom:1px solid #ffffff0b}
+.comment header{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)}
+.comment header b{color:var(--text)}
+.comment p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.link-btn{background:none;border:0;color:#d56a72;font-size:11px;padding:0}
+.admin{max-width:1200px;margin:auto;padding:30px clamp(18px,4vw,40px) 80px}
+.admin-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:22px;align-items:start}
+.admin-grid>*{min-width:0}
+.admin-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff0b}
+.admin-item img{width:48px;height:66px;object-fit:cover;border-radius:4px;flex:none}
+.admin-item strong{display:block;font:500 16px var(--serif);overflow-wrap:anywhere}
+.admin-item small{color:var(--muted);font-size:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.editor{display:grid;gap:13px;scroll-margin-top:12px}
+.editor>*,.block>*{min-width:0}
+.block{border:1px solid var(--line);border-radius:8px;padding:13px;display:grid;gap:9px}
+.block-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:1px;color:#d56a72}
+.check{display:flex;align-items:center;gap:8px;font-size:12px}
+.check input{accent-color:var(--red)}
+.editor h3{font:500 20px var(--serif);margin:10px 0 0}
+.preview{width:90px;aspect-ratio:3/4;object-fit:cover;border-radius:5px}
+@media(max-width:800px){.admin-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.user-name{display:none}.two{grid-template-columns:1fr}.brand{font-size:20px}.site-header{padding:0 12px}.header-right{gap:5px}.header-right .btn{padding:7px 9px;font-size:11px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/" data-link><span class="brand-mark">S</span><span>storiva<span class="brand-dot">.</span></span></a>
+  <nav class="main-nav" id="main-nav"></nav>
+  <div class="header-right">
+    <div class="row" id="account"></div>
+    <button class="mobile-menu" id="mobile-menu" aria-label="Buksan ang menu">☰</button>
+  </div>
+</header>
+<main id="app"></main>
+<footer class="site-footer">
+  <a class="brand footer-brand" href="/" data-link><span class="brand-mark">S</span><span>storiva<span class="brand-dot">.</span></span></a>
+  <p>Mga kuwentong mananatili sa isip mo.</p>
+  <span class="footer-note">ISANG DIGITAL STORY LIBRARY · © <span id="year"></span> STORIVA</span>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const app = $('#app');
+let me = null, stories = [], bookmarks = [], renderId = 0;
+const filters = { q: '', genre: 'all', status: 'all', sort: 'featured' };
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+async function api(url, method = 'GET', data) {
+  const res = await fetch('/api' + url, { method, headers: data ? { 'Content-Type': 'application/json' } : {}, body: data ? JSON.stringify(data) : undefined });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.error || 'May nangyaring mali.');
+  return json;
+}
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function go(url) { history.pushState({}, '', url); render(); }
+
+/* ---------------------------- Story helpers ---------------------------- */
+const genresOf = (s) => String(s.genre || '').split(',').map((g) => g.trim()).filter(Boolean);
+const charactersOf = (s) => { try { return JSON.parse(s.characters) || []; } catch { return []; } };
+const statusText = (s) => s.status === 'completed' ? 'COMPLETED' : 'ONGOING';
+const ratingText = (s) => s.rating_count ? `★ ${s.rating.toFixed(1)} (${s.rating_count})` : 'Wala pang rating';
+const minutes = (words) => Math.max(1, Math.round((words || 0) / 200));
+
+// Ang bawat "## Pamagat" sa content ay isang kabanata.
+function splitChapters(content) {
+  const parts = String(content || '').split(/^##[ \t]+(.+)$/m);
+  const list = [];
+  if (parts[0].trim()) list.push({ title: parts.length > 1 ? 'Simula' : 'Buong kuwento', text: parts[0].trim() });
+  for (let i = 1; i < parts.length; i += 2) list.push({ title: parts[i].trim(), text: (parts[i + 1] || '').trim() });
+  return list;
+}
+const joinChapters = (list) => list.map((c, i) => `## ${c.title.trim() || 'Kabanata ' + (i + 1)}\n\n${c.text.trim()}`).join('\n\n');
+
+// Default cover kapag walang in-upload na larawan: buwan at gubat (walang text).
+function defaultCover(s) {
+  const id = s.id || 0;
+  const sky = ['#4a141b', '#17293a', '#2c1a3d', '#143028'][id % 4];
+  let seed = id * 7919 + 13;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const forest = (base, height, color) => {
+    let d = `M0 400V${base}`;
+    for (let x = 0; x < 300; x += 12) d += `L${x + 6} ${(base - 10 - rnd() * height).toFixed(0)}L${x + 12} ${(base - rnd() * 8).toFixed(0)}`;
+    return `<path d="${d}V400z" fill="${color}"/>`;
+  };
+  const moon = 105 + (id * 37) % 90;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+    <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090a0c"/><stop offset=".7" stop-color="${sky}"/></linearGradient>
+    <radialGradient id="g"><stop offset="0" stop-color="#e0606a" stop-opacity=".55"/><stop offset="1" stop-color="#e0606a" stop-opacity="0"/></radialGradient></defs>
+    <rect width="300" height="400" fill="url(#s)"/><circle cx="${moon}" cy="165" r="110" fill="url(#g)"/><circle cx="${moon}" cy="165" r="44" fill="#d9636b"/>
+    ${forest(262, 42, '#1a1318')}${forest(292, 54, '#100d11')}${forest(330, 62, '#09090b')}</svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+const coverOf = (s) => esc(s.cover_url || defaultCover(s));
+
+function card(s) {
+  const saved = bookmarks.includes(s.id);
+  return `<article class="story-card">
+    <div class="card-cover-wrap"><a href="/story/${s.id}" data-link><img class="card-cover" src="${coverOf(s)}" alt="Cover ng ${esc(s.title)}" loading="lazy"></a>
+      <span class="card-status">${statusText(s)}</span>
+      <button class="bookmark-btn ${saved ? 'saved' : ''}" data-bookmark="${s.id}" aria-label="I-bookmark ang ${esc(s.title)}" aria-pressed="${saved}">${saved ? '♥' : '♡'}</button></div>
+    <div class="card-content">
+      <div class="card-genres">${genresOf(s).slice(0, 2).map((g) => `<span class="genre-tag">${esc(g)}</span>`).join('')}</div>
+      <h3 class="card-title"><a href="/story/${s.id}" data-link>${esc(s.title)}</a></h3>
+      <p class="card-synopsis">${esc(s.description || 'Wala pang synopsis.')}</p>
+      <div class="card-foot"><span>${s.chapter_count} kabanata · ${ratingText(s)}</span><a class="card-open" href="/story/${s.id}" data-link>Buksan ↗</a></div>
+    </div></article>`;
+}
+
+/* ------------------------------ Bookmarks ------------------------------ */
+function renderNav() {
+  const path = location.pathname;
+  const link = (url, label) => `<a class="nav-link ${path === url ? 'active' : ''}" href="${url}" data-link>${label}</a>`;
+  $('#main-nav').innerHTML = link('/', 'Home') + link('/library', 'Library') +
+    link('/bookmarks', `Bookmarks <span class="tiny-count">${bookmarks.length}</span>`) +
+    (me && me.is_admin ? link('/admin', 'Admin') : '');
+  $('#account').innerHTML = me
+    ? `<span class="user-name">${esc(me.name)}</span><button class="btn btn-ghost" id="logout">Logout</button>`
+    : '<a class="btn btn-ghost" href="/login" data-link>Login</a><a class="btn btn-primary" href="/signup" data-link>Sign up</a>';
+  const out = $('#logout');
+  if (out) out.onclick = async () => {
+    try {
+      await api('/logout', 'POST', {});
+      me = null;
+      bookmarks = store.get('storiva-bookmarks', []);
+      toast('Naka-logout ka na.');
+      go('/');
+    } catch (e) { toast(e.message); }
+  };
+}
+
+// Kapag naka-login, sa database ang bookmarks. Kapag guest, sa browser lang.
+async function toggleBookmark(id) {
+  const saved = !bookmarks.includes(id);
+  try {
+    if (me) await api(`/stories/${id}/favorite`, 'POST', { saved });
+    bookmarks = saved ? [...bookmarks, id] : bookmarks.filter((x) => x !== id);
+    if (!me) store.set('storiva-bookmarks', bookmarks);
+    toast(saved ? 'Naidagdag sa iyong bookmarks.' : 'Inalis sa iyong bookmarks.');
+    $$(`[data-bookmark="${id}"]`).forEach((b) => {
+      b.setAttribute('aria-pressed', saved);
+      b.classList.toggle('saved', saved && b.classList.contains('bookmark-btn'));
+      b.textContent = b.classList.contains('bookmark-btn') ? (saved ? '♥' : '♡') : (saved ? '♥ Naka-bookmark' : '♡ I-bookmark');
+    });
+    renderNav();
+    if (location.pathname === '/bookmarks') render();
+  } catch (e) { toast(e.message); }
+}
+
+async function loadStories() {
+  const data = await api('/stories');
+  stories = data.stories;
+  bookmarks = me ? data.favorites : store.get('storiva-bookmarks', []);
+}
+
+/* -------------------------------- Pages -------------------------------- */
+function homePage() {
+  const s = stories[0];
+  app.innerHTML = `
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="pulse-dot"></span> MGA KUWENTONG MAY KADILIMAN</div>
+      <h1>May mga kuwentong<br>hindi ka <em>pakakawalan.</em></h1>
+      <p class="hero-lede">Pumasok sa mga mundong puno ng lihim, takot, at mga katotohanang mas mabuting hindi na lang natuklasan.</p>
+      <div class="hero-actions">
+        ${s ? `<a class="btn btn-primary" href="/story/${s.id}" data-link>Basahin ang Tampok na Kuwento ↗</a>` : ''}
+        <a class="btn btn-ghost" href="/library" data-link>Tuklasin ang Library</a>
+      </div>
+      <div class="hero-meta">ORIHINAL NA KUWENTONG TAGALOG <span>·</span> HORROR / MISTERYO / SURVIVAL</div>
+    </div>
+    ${s ? `<div class="hero-art"><img src="${coverOf(s)}" alt="Cover ng ${esc(s.title)}">
+      <div class="art-label"><span class="label-kicker">TAMPOK NA KUWENTO</span><strong>${esc(s.title)}</strong><span>${esc(s.subtitle)}</span>
+      <div class="art-bottom"><span class="status-dot"></span> ${statusText(s)} • ${s.chapter_count} KABANATA</div></div></div>` : ''}
+  </section>
+  <section class="section-block">
+    <div class="section-heading"><div><span class="eyebrow muted">SIMULAN DITO</span><h2>Mga kuwentong dapat mong <em>kilalanin.</em></h2></div>
+      <a class="text-link" href="/library" data-link>Tingnan lahat →</a></div>
+    <div class="story-grid">${stories.slice(0, 3).map(card).join('') || '<p>Wala pang kuwento.</p>'}</div>
+  </section>
+  <section class="quote-strip"><span class="quote-mark">“</span><p>Sa bawat pahina, may lihim na naghihintay. Sa bawat lihim, may kapalit.</p><span class="quote-source">— ANG DIWA NG STORIVA</span></section>`;
+}
+
+function libraryPage() {
+  const genres = [...new Set(stories.flatMap(genresOf))].sort();
+  const option = (value, label, current) => `<option value="${esc(value)}" ${value === current ? 'selected' : ''}>${esc(label)}</option>`;
+  app.innerHTML = `<div class="view" id="library-view">
+    <div class="page-intro"><span class="eyebrow muted">ANG KOLEKSIYON</span><h1>Story <em>Library.</em></h1><p>Hanapin ang susunod mong babasahing hindi mo basta makakalimutan.</p></div>
+    <div class="library-tools">
+      <label class="search-box"><span>⌕</span><input id="q" type="search" value="${esc(filters.q)}" placeholder="Maghanap ng pamagat, genre, karakter..." aria-label="Maghanap"></label>
+      <select id="genre" aria-label="Genre">${option('all', 'Lahat ng genre', filters.genre)}${genres.map((g) => option(g, g, filters.genre)).join('')}</select>
+      <select id="status" aria-label="Status">${option('all', 'Lahat ng status', filters.status)}${option('ongoing', 'Ongoing', filters.status)}${option('completed', 'Completed', filters.status)}</select>
+      <select id="sort" aria-label="Ayos">${option('featured', 'Featured', filters.sort)}${option('title', 'Pamagat A–Z', filters.sort)}${option('newest', 'Pinakabago', filters.sort)}${option('rating', 'Pinakamataas', filters.sort)}</select>
+    </div>
+    <div class="results-line"><span id="count"></span><span>LAHAT NG KUWENTO AY NASA TAGALOG</span></div>
+    <div class="story-grid" id="grid"></div></div>`;
+  function draw() {
+    const q = filters.q.trim().toLowerCase();
+    const list = stories.filter((s) => {
+      const hay = [s.title, s.subtitle, s.description, s.author, s.genre, ...charactersOf(s).map((c) => `${c.name} ${c.role}`)].join(' ').toLowerCase();
+      return (!q || hay.includes(q)) && (filters.genre === 'all' || genresOf(s).includes(filters.genre)) && (filters.status === 'all' || s.status === filters.status);
+    });
+    if (filters.sort === 'title') list.sort((a, b) => a.title.localeCompare(b.title, 'tl'));
+    if (filters.sort === 'newest') list.sort((a, b) => b.id - a.id);
+    if (filters.sort === 'rating') list.sort((a, b) => b.rating - a.rating || b.rating_count - a.rating_count);
+    $('#grid').innerHTML = list.map(card).join('') || '<div class="empty-state"><span>⌕</span><h3>Walang nahanap na kuwento</h3><p>Subukan ang ibang keyword o filter.</p></div>';
+    $('#count').textContent = `${list.length} kuwento`;
+  }
+  $('#q').oninput = (e) => { filters.q = e.target.value; draw(); };
+  ['genre', 'status', 'sort'].forEach((k) => $('#' + k).onchange = (e) => { filters[k] = e.target.value; draw(); });
+  draw();
+}
+
+function bookmarksPage() {
+  const list = stories.filter((s) => bookmarks.includes(s.id));
+  app.innerHTML = `<div class="view" id="bookmarks-view">
+    <div class="page-intro"><span class="eyebrow muted">IYONG KOLEKSIYON</span><h1>Mga <em>Bookmark.</em></h1><p>Mga kuwentong gusto mong balikan.</p></div>
+    ${list.length ? `<div class="story-grid">${list.map(card).join('')}</div>`
+      : '<div class="empty-state"><span>♡</span><h3>Wala ka pang naka-bookmark</h3><p>Pindutin ang puso sa anumang story card para maidagdag ito rito.</p><a class="btn btn-primary" href="/library" data-link>Maghanap ng kuwento</a></div>'}
+  </div>`;
+}
+
+async function detailsPage(storyId, rid) {
+  const data = await api('/stories/' + storyId);
+  if (rid !== renderId) return;
+  const s = data.story;
+  let { comments, my_rating } = data;
+  const chapters = splitChapters(s.content);
+  const characters = charactersOf(s);
+  const progress = store.get('storiva-progress', {})[s.id];
+  const resume = progress && progress.chapter > 0 && progress.chapter < chapters.length ? progress.chapter : 0;
+  const saved = bookmarks.includes(s.id);
+  document.title = `${s.title} — Storiva`;
+
+  app.innerHTML = `<div id="details-view">
+    <a class="back-link" href="/library" data-link>← Bumalik sa library</a>
+    <div class="details-hero">
+      <div><img class="details-cover" src="${coverOf(s)}" alt="Cover ng ${esc(s.title)}"></div>
+      <div class="details-copy">
+        <span class="eyebrow muted">${esc(genresOf(s).join(' · ').toUpperCase())}${s.published ? '' : ' · DRAFT'}</span>
+        <h1>${esc(s.title)}</h1>
+        <div class="details-subtitle">${esc(s.subtitle || 'Orihinal na kuwento sa Tagalog')}</div>
+        <p class="synopsis">${esc(s.description)}</p>
+        <div class="detail-actions">
+          ${chapters.length ? `<a class="btn btn-primary" href="/story/${s.id}/read/${resume + 1}" data-link>${resume ? 'Ipagpatuloy ang Pagbasa' : 'Simulan ang Pagbasa'} ↗</a>` : ''}
+          <button class="btn btn-ghost" data-bookmark="${s.id}" aria-pressed="${saved}">${saved ? '♥ Naka-bookmark' : '♡ I-bookmark'}</button>
+        </div>
+        <div class="details-meta"><span>NI ${esc(s.author.toUpperCase())}</span><span>${chapters.length} KABANATA</span><span>${minutes(s.content.split(/\s+/).length)} MINUTONG PAGBASA</span><span>${s.status === 'completed' ? 'KUMPLETO' : 'ONGOING'}</span><span id="summary">${ratingText(s)}</span></div>
+      </div>
+    </div>
+    ${characters.length ? `<section class="details-section"><h2>Mga Tauhan</h2><div class="character-grid">${characters.map((c) => `<div class="character"><strong>${esc(c.name)}</strong><small>${esc(c.role || 'Tauhan')}</small><p>${esc(c.description)}</p></div>`).join('')}</div></section>` : ''}
+    <section class="details-section"><h2>Mga Kabanata (${chapters.length})</h2>
+      ${chapters.map((c, i) => `<div class="chapter-row"><div><small>KABANATA ${String(i + 1).padStart(2, '0')}</small><strong>${esc(c.title)}</strong></div><a class="btn btn-ghost" href="/story/${s.id}/read/${i + 1}" data-link>Basahin →</a></div>`).join('') || '<p>Wala pang kabanata.</p>'}
+    </section>
+    <section class="details-section"><h2>I-rate ang kuwento</h2><div class="stars" id="stars"></div></section>
+    <section class="details-section"><h2 id="ctitle"></h2>
+      ${me ? `<form id="cform"><textarea class="input" name="body" rows="3" maxlength="1000" required placeholder="Anong masasabi mo?" aria-label="Comment"></textarea><p><button class="btn btn-primary">I-post ang comment</button></p></form>`
+        : '<p><a class="btn btn-ghost" href="/login" data-link>Mag-login para mag-comment at mag-rate</a></p>'}
+      <div id="comments"></div>
+    </section></div>`;
+
+  const drawStars = () => $('#stars').innerHTML = [1, 2, 3, 4, 5].map((n) =>
+    `<button class="${n <= my_rating ? 'on' : ''}" data-star="${n}" aria-label="${n} star" aria-pressed="${n === my_rating}">★</button>`).join('');
+  const drawComments = () => {
+    $('#ctitle').textContent = `Mga Comment (${comments.length})`;
+    $('#comments').innerHTML = comments.map((c) => `<div class="comment"><header><span><b>${esc(c.name)}</b> · ${new Date(c.created_at).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+      ${me && (me.is_admin || me.id === c.user_id) ? `<button class="link-btn" data-del="${c.id}">Burahin</button>` : ''}</header><p>${esc(c.body)}</p></div>`).join('') || '<p>Wala pang comment. Ikaw ang mauna.</p>';
+  };
+  drawStars();
+  drawComments();
+
+  $('#stars').onclick = async (e) => {
+    const b = e.target.closest('[data-star]');
+    if (!b) return;
+    if (!me) return go('/login');
+    try {
+      const r = await api(`/stories/${s.id}/rate`, 'POST', { stars: Number(b.dataset.star) });
+      my_rating = r.my_rating;
+      $('#summary').textContent = ratingText(r);
+      drawStars();
+      toast('Salamat sa rating!');
+    } catch (err) { toast(err.message); }
+  };
+  const form = $('#cform');
+  if (form) form.onsubmit = async (e) => {
+    e.preventDefault();
+    const button = $('button', form);
+    button.disabled = true;
+    try {
+      comments.unshift((await api(`/stories/${s.id}/comments`, 'POST', { body: form.elements.body.value })).comment);
+      form.reset();
+      drawComments();
+    } catch (err) { toast(err.message); }
+    button.disabled = false;
+  };
+  $('#comments').onclick = async (e) => {
+    const b = e.target.closest('[data-del]');
+    if (!b || !confirm('Burahin ang comment na ito?')) return;
+    try {
+      await api('/comments/' + b.dataset.del, 'DELETE');
+      comments = comments.filter((c) => c.id !== Number(b.dataset.del));
+      drawComments();
+    } catch (err) { toast(err.message); }
+  };
+}
+
+let readerCache = null; // para hindi i-load ulit sa bawat kabanata
+async function readerPage(storyId, number, rid) {
+  if (!readerCache || readerCache.id !== Number(storyId)) readerCache = (await api('/stories/' + storyId)).story;
+  if (rid !== renderId) return;
+  const s = readerCache;
+  const chapters = splitChapters(s.content);
+  if (!chapters.length) return go('/story/' + s.id);
+  const i = Math.min(chapters.length - 1, Math.max(0, number - 1));
+  const c = chapters[i];
+  let size = store.get('storiva-font-size', 18);
+  const theme = store.get('storiva-theme', 'dark');
+  const url = (n) => `/story/${s.id}/read/${n + 1}`;
+  document.title = `${c.title} — ${s.title}`;
+
+  app.innerHTML = `
+    <div class="reader-top"><a class="back-link" href="/story/${s.id}" data-link>← Bumalik sa kuwento</a>
+      <div class="reader-tools"><button id="font-down" aria-label="Liitan ang letra">A−</button><button id="font-up" aria-label="Lakihan ang letra">A+</button>
+      <select id="theme" aria-label="Tema"><option value="dark">Madilim</option><option value="sepia">Sepia</option><option value="light">Maliwanag</option></select></div></div>
+    <div class="reading-progress"><span style="width:${(i + 1) / chapters.length * 100}%"></span></div>
+    <div class="reader-layout">
+      <aside class="chapter-sidebar"><span class="eyebrow muted">NOBELA</span><h3>${esc(s.title)}</h3>
+        <div class="chapter-list">${chapters.map((x, n) => `<button class="chapter-link ${n === i ? 'active' : ''}" data-chapter="${n}"><span>KABANATA ${String(n + 1).padStart(2, '0')}</span>${esc(x.title)}</button>`).join('')}</div></aside>
+      <article class="reader-paper" id="paper"><div class="chapter-kicker">KABANATA ${String(i + 1).padStart(2, '0')}</div><h1>${esc(c.title)}</h1>
+        <div class="chapter-body" id="body">${c.text.split(/\n\s*\n/).filter((p) => p.trim()).map((p) => `<p>${esc(p.trim())}</p>`).join('')}</div>
+        <div class="chapter-navigation"><button class="btn btn-ghost" data-chapter="${i - 1}" ${i === 0 ? 'disabled' : ''}>← Nakaraan</button><span>${i + 1} / ${chapters.length}</span><button class="btn btn-primary" id="next" data-chapter="${i + 1}" ${i === chapters.length - 1 ? 'disabled' : ''}>Susunod →</button></div>
+      </article></div>`;
+
+  const apply = (t) => { $('#paper').className = 'reader-paper' + (t === 'dark' ? '' : ' theme-' + t); };
+  $('#theme').value = theme;
+  apply(theme);
+  $('#theme').onchange = (e) => { apply(e.target.value); store.set('storiva-theme', e.target.value); };
+  const resize = (step) => {
+    size = Math.min(26, Math.max(14, size + step));
+    $('#body').style.fontSize = size + 'px';
+    store.set('storiva-font-size', size);
+  };
+  resize(0);
+  $('#font-down').onclick = () => resize(-1);
+  $('#font-up').onclick = () => resize(1);
+  $$('[data-chapter]').forEach((b) => b.onclick = () => go(url(Number(b.dataset.chapter))));
+  const progress = store.get('storiva-progress', {});
+  progress[s.id] = { chapter: i };
+  store.set('storiva-progress', progress);
+}
+
+/* ---------------------------- Login / Sign up -------------------------- */
+function authPage(mode, next = '/') {
+  const signup = mode === 'signup';
+  app.innerHTML = `<form class="panel auth" id="auth">
+    <span class="eyebrow muted">STORIVA ACCOUNT</span>
+    <h1>${signup ? 'Gumawa ng account' : 'Mag-login'}</h1>
+    ${signup ? '<label class="field">Pangalan<input class="input" name="name" maxlength="40" required autocomplete="name"></label>' : ''}
+    <label class="field">Email<input class="input" name="email" type="email" required autocomplete="email"></label>
+    <label class="field">Password<input class="input" name="password" type="password" required ${signup ? 'minlength="8" autocomplete="new-password"' : 'autocomplete="current-password"'}></label>
+    <p class="error" role="alert" id="error"></p>
+    <button class="btn btn-primary">${signup ? 'Sign up' : 'Login'}</button>
+    <p class="alt">${signup ? 'May account na? <a href="/login" data-link>Login</a>' : 'Wala pang account? <a href="/signup" data-link>Sign up</a>'}</p></form>`;
+  const form = $('#auth');
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const button = $('button', form);
+    button.disabled = true;
+    $('#error').textContent = '';
+    try {
+      me = (await api('/' + mode, 'POST', Object.fromEntries(new FormData(form)))).user;
+      // Ilipat sa account ang mga na-bookmark habang guest.
+      for (const id of store.get('storiva-bookmarks', [])) await api(`/stories/${id}/favorite`, 'POST', { saved: true }).catch(() => {});
+      store.set('storiva-bookmarks', []);
+      toast(`Welcome, ${me.name}!`);
+      next === location.pathname ? render() : go(next);
+    } catch (err) {
+      $('#error').textContent = err.message;
+      button.disabled = false;
+    }
+  };
+}
+
+/* -------------------------------- Admin -------------------------------- */
+async function adminPage(rid) {
+  if (!me) return authPage('login', '/admin');
+  if (!me.is_admin) { app.innerHTML = '<div class="empty-state"><h3>Para sa admin lang ang page na ito.</h3></div>'; return; }
+  const list = (await api('/admin/stories')).stories;
+  if (rid !== renderId) return;
+  let editing = null, cover = '';
+
+  app.innerHTML = `<div class="admin">
+    <div class="section-heading"><div><span class="eyebrow muted">PAMAMAHALA</span><h2>Admin <em>Dashboard.</em></h2></div>
+      <label class="btn btn-ghost">Mag-import ng JSON<input id="import" type="file" accept=".json,application/json" multiple class="hidden"></label></div>
+    <div class="admin-grid">
+      <section class="panel"><h2>Mga kuwento (${list.length})</h2>
+        ${list.map((s) => `<div class="admin-item" data-title="${esc(s.title)}"><img src="${coverOf(s)}" alt="">
+          <div><strong>${esc(s.title)}</strong><small>${s.published ? 'Published' : 'Draft'} · ${s.chapter_count} kabanata · ${s.views} views · ${ratingText(s)}</small>
+          <div class="row"><button class="link-btn" data-edit="${s.id}">I-edit</button><a class="link-btn" href="/story/${s.id}" data-link>Tingnan</a><button class="link-btn" data-remove="${s.id}">Burahin</button></div></div></div>`).join('') || '<p>Wala pang kuwento.</p>'}
+      </section>
+      <form class="panel editor" id="editor">
+        <h2 id="etitle">Bagong kuwento</h2>
+        <label class="field">Pamagat<input class="input" name="title" maxlength="150" required></label>
+        <label class="field">Subtitle<input class="input" name="subtitle" maxlength="150"></label>
+        <div class="two"><label class="field">Author<input class="input" name="author" maxlength="80" required></label>
+          <label class="field">Genre (paghiwalayin ng kuwit)<input class="input" name="genre" maxlength="120" required placeholder="Horror, Misteryo"></label></div>
+        <label class="field">Synopsis<textarea class="input" name="description" rows="3" maxlength="2000"></textarea></label>
+        <label class="field">Status<select class="input" name="status"><option value="ongoing">Ongoing</option><option value="completed">Completed</option></select></label>
+        <div class="block"><div class="block-head">COVER</div>
+          <div class="row"><img class="preview" id="preview" alt="Preview ng cover"><button type="button" class="link-btn" id="nocover">Alisin ang larawan</button></div>
+          <label class="field">Mag-upload ng larawan<input class="input" id="upload" type="file" accept="image/*"></label>
+          <label class="field">o i-paste ang link<input class="input" id="link" type="url" placeholder="https://..."></label></div>
+        <h3>Mga Kabanata</h3><div id="chapters" class="editor"></div>
+        <button type="button" class="btn btn-ghost" id="add-chapter">+ Magdagdag ng kabanata</button>
+        <h3>Mga Tauhan</h3><div id="characters" class="editor"></div>
+        <button type="button" class="btn btn-ghost" id="add-character">+ Magdagdag ng tauhan</button>
+        <label class="check"><input type="checkbox" name="featured"> Gawing tampok na kuwento sa home</label>
+        <label class="check"><input type="checkbox" name="published" checked> I-publish (makikita ng lahat)</label>
+        <div class="row"><button class="btn btn-primary" id="save">I-save</button><button type="button" class="btn btn-ghost" id="clear">Bago / I-clear</button></div>
+      </form>
+    </div></div>`;
+
+  const form = $('#editor');
+  const el = (n) => form.elements.namedItem(n);
+  const blockHead = (label) => `<div class="block-head"><span>${label}</span><button type="button" class="link-btn" data-drop>Alisin</button></div>`;
+
+  function addChapter(c = { title: '', text: '' }) {
+    const div = document.createElement('div');
+    div.className = 'block chapter-block';
+    div.innerHTML = `${blockHead('KABANATA')}<input class="input c-title" maxlength="150" placeholder="Pamagat ng kabanata" aria-label="Pamagat ng kabanata"><textarea class="input c-text" rows="9" placeholder="Laman ng kabanata. Blankong linya sa pagitan ng talata." aria-label="Laman ng kabanata"></textarea>`;
+    $('.c-title', div).value = c.title;
+    $('.c-text', div).value = c.text;
+    $('#chapters').append(div);
+  }
+  function addCharacter(c = {}) {
+    const div = document.createElement('div');
+    div.className = 'block character-block';
+    div.innerHTML = `${blockHead('TAUHAN')}<div class="two"><input class="input t-name" maxlength="80" placeholder="Pangalan" aria-label="Pangalan" required><input class="input t-role" maxlength="60" placeholder="Role" aria-label="Role"></div><textarea class="input t-desc" rows="2" maxlength="600" placeholder="Paglalarawan" aria-label="Paglalarawan"></textarea>`;
+    $('.t-name', div).value = c.name || '';
+    $('.t-role', div).value = c.role || '';
+    $('.t-desc', div).value = c.description || '';
+    $('#characters').append(div);
+  }
+  function setCover(value) {
+    cover = value;
+    $('#link').value = value.startsWith('https://') ? value : '';
+    $('#upload').value = '';
+    $('#preview').src = value || defaultCover({ id: editing || 0, title: el('title').value });
+  }
+  function reset(story) {
+    editing = story ? story.id : null;
+    form.reset();
+    $('#chapters').innerHTML = $('#characters').innerHTML = '';
+    if (story) {
+      ['title', 'subtitle', 'author', 'genre', 'description', 'status'].forEach((n) => el(n).value = story[n]);
+      el('published').checked = story.published;
+      el('featured').checked = story.featured;
+      splitChapters(story.content).forEach(addChapter);
+      charactersOf(story).forEach(addCharacter);
+    }
+    if (!$('.chapter-block')) addChapter();
+    setCover(story ? story.cover_url : '');
+    $('#etitle').textContent = story ? 'I-edit ang kuwento' : 'Bagong kuwento';
+  }
+  reset();
+
+  $('#add-chapter').onclick = () => addChapter();
+  $('#add-character').onclick = () => addCharacter();
+  form.onclick = (e) => {
+    if (e.target.closest('[data-drop]') && confirm('Alisin ito?')) e.target.closest('.block').remove();
+  };
+  $('#clear').onclick = () => reset();
+  $('#nocover').onclick = () => setCover('');
+  $('#link').oninput = (e) => { cover = e.target.value.trim(); if (cover.startsWith('https://')) $('#preview').src = cover; };
+  $('#upload').onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const img = await createImageBitmap(file);
+      const canvas = Object.assign(document.createElement('canvas'), { width: 480, height: 640 });
+      const scale = Math.max(480 / img.width, 640 / img.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#0b0c0e';
+      ctx.fillRect(0, 0, 480, 640);
+      ctx.drawImage(img, (480 - img.width * scale) / 2, (640 - img.height * scale) / 2, img.width * scale, img.height * scale);
+      setCover(canvas.toDataURL('image/jpeg', 0.82));
+      toast('Handa na ang cover. Pindutin ang I-save.');
+    } catch { toast('Hindi mabasa ang larawan. Subukan ang JPG o PNG.'); }
+  };
+  $$('[data-edit]').forEach((b) => b.onclick = async () => {
+    try {
+      reset((await api('/admin/stories/' + b.dataset.edit)).story);
+      form.scrollIntoView({ behavior: 'smooth' });
+    } catch (err) { toast(err.message); }
+  });
+  $$('[data-remove]').forEach((b) => b.onclick = async () => {
+    if (!confirm('Burahin ang kuwento pati ratings at comments nito?')) return;
+    try {
+      await api('/admin/stories/' + b.dataset.remove, 'DELETE');
+      toast('Nabura na.');
+      render();
+    } catch (err) { toast(err.message); }
+  });
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const data = {};
+    ['title', 'subtitle', 'author', 'genre', 'description', 'status'].forEach((n) => data[n] = el(n).value);
+    data.published = el('published').checked;
+    data.featured = el('featured').checked;
+    data.cover_url = cover;
+    data.content = joinChapters($$('.chapter-block').map((d) => ({ title: $('.c-title', d).value, text: $('.c-text', d).value })).filter((c) => c.title.trim() || c.text.trim()));
+    data.characters = $$('.character-block').map((d) => ({ name: $('.t-name', d).value, role: $('.t-role', d).value, description: $('.t-desc', d).value }));
+    $('#save').disabled = true;
+    try {
+      await api('/admin/stories' + (editing ? '/' + editing : ''), editing ? 'PUT' : 'POST', data);
+      toast('Na-save!');
+      render();
+    } catch (err) {
+      toast(err.message);
+      $('#save').disabled = false;
+    }
+  };
+
+  // Import ng lumang data/stories/<id>.json
+  $('#import').onchange = async (e) => {
+    let added = 0;
+    const problems = [];
+    for (const file of e.target.files) {
+      try {
+        const json = JSON.parse(await file.text());
+        const items = Array.isArray(json) ? json : json.stories || [json];
+        for (const s of items) {
+          // Tinatanggap din ang "\n" na nakasulat bilang literal na text.
+          const clean = (v) => (Array.isArray(v) ? v.join('\n\n') : String(v || '')).replace(/\\n/g, '\n');
+          if (!s.title || !(s.chapters || []).length) { problems.push(`${s.title || file.name}: walang kabanata`); continue; }
+          try {
+            await api('/admin/stories', 'POST', {
+              title: s.title, subtitle: s.subtitle || '', author: s.author || 'Storiva', genre: (s.genres || []).join(', ') || 'Kuwento',
+              description: s.synopsis || '', status: s.status, characters: s.characters || [],
+              cover_url: /^https:\/\//.test(s.cover || '') ? s.cover : '',
+              content: joinChapters(s.chapters.map((c) => ({ title: c.title || '', text: clean(c.content) }))),
+            });
+            added++;
+          } catch (err) { problems.push(`${s.title}: ${err.message}`); }
+        }
+      } catch { problems.push(`${file.name}: hindi mabasa`); }
+    }
+    if (problems.length) alert(`Na-import: ${added}\nHindi na-import:\n${problems.join('\n')}`);
+    else toast(`Na-import ang ${added} kuwento.`);
+    render();
+  };
+}
+
+/* ------------------------------- Router -------------------------------- */
+async function render() {
+  const rid = ++renderId;
+  const path = location.pathname.replace(/\/+$/, '') || '/';
+  const read = path.match(/^\/story\/(\d+)\/read\/(\d+)$/);
+  const story = path.match(/^\/story\/(\d+)$/);
+  if (!read) readerCache = null;
+  document.title = 'Storiva — Tagalog Story Library';
+  $('#main-nav').classList.remove('open');
+  window.scrollTo(0, 0);
+  const problem = (msg) => app.innerHTML = `<div class="empty-state"><h3>${esc(msg)}</h3><a class="btn btn-ghost" href="/" data-link>Bumalik sa home</a></div>`;
+  try {
+    await loadStories();
+    if (rid !== renderId) return;
+    renderNav();
+    if (path === '/') homePage();
+    else if (path === '/library') libraryPage();
+    else if (path === '/bookmarks') bookmarksPage();
+    else if (read) await readerPage(read[1], Number(read[2]), rid);
+    else if (story) await detailsPage(story[1], rid);
+    else if (path === '/login') authPage('login');
+    else if (path === '/signup') authPage('signup');
+    else if (path === '/admin') await adminPage(rid);
+    else problem('Walang ganyang page.');
+  } catch (err) {
+    if (rid === renderId) problem(err.message);
+  }
+}
+
+addEventListener('popstate', render);
+document.addEventListener('click', (e) => {
+  const bookmark = e.target.closest('[data-bookmark]');
+  if (bookmark) { e.preventDefault(); toggleBookmark(Number(bookmark.dataset.bookmark)); return; }
+  const a = e.target.closest('a[data-link]');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  go(a.getAttribute('href'));
+});
+$('#mobile-menu').onclick = () => $('#main-nav').classList.toggle('open');
+$('#year').textContent = new Date().getFullYear();
+(async () => {
+  try { me = (await api('/me')).user; } catch {}
+  render();
+})();
+</script>
+</body>
+</html>
